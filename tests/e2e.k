@@ -12,5 +12,7 @@ fn main() {
     let bad = binaryfmt_symbols::list_symbols(bad_offs[..], binds[..], shs[..], 16, 4);
     assert(!bad.ok && bad.rc == 1);
     assert(binaryfmt_symbols::symbols_diagnostic(bad.rc) == "symbol table entry has out-of-bounds string offset or section index");
+    let e1 = binaryfmt_symbols::list_symbols(offs[..], binds[..], shs[..], 0, 4);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
