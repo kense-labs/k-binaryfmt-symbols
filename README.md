@@ -1,6 +1,6 @@
 # k-binaryfmt-symbols
 
-K1167 · 导出符号清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1167 · 导出符号清单 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 导出符号清单统计器，校验每个符号表条目的字符串偏移与节索引不越界，仅汇总全局已定义导出符号。
 
@@ -11,7 +11,7 @@ K1167 · 导出符号清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_symbols;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-symbols --version "^0.1.0"
+k add kense-labs/k-binaryfmt-symbols --version "^0.1.1"
 k lock
 k audit
 ```
