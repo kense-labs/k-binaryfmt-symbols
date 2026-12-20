@@ -1,7 +1,7 @@
 namespace binaryfmt_symbols;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_symbols_core;
 
 struct SymbolSummary {
     ok:       bool = false,
@@ -25,7 +25,7 @@ fn list_symbols(str_offs: const i64[:], binds: const i64[:], shndxs: const i64[:
         let off = str_offs[i];
         let bind = binds[i];
         let shndx = shndxs[i];
-        if !core::str_off_ok(off, strtab_len) || shndx < 0 || shndx > nsec {
+        if !binaryfmt_symbols_core::str_off_ok(off, strtab_len) || shndx < 0 || shndx > nsec {
             return SymbolSummary { ok: false, rc: 1, .. };
         }
         if bind == 1 && shndx > 0 { exported += 1; }
