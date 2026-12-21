@@ -10,13 +10,13 @@ struct SymbolSummary {
     exported: i64  = 0,
 }
 
-fn symbols_diagnostic(rc: i64) -> const u8[:] {
+inline fn symbols_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "symbol table entry has out-of-bounds string offset or section index";
 }
 
 // Each symbol: (str_off, bind: 0=local/1=global, shndx: 0=undef/>0=defined)
-fn list_symbols(str_offs: const i64[:], binds: const i64[:], shndxs: const i64[:], strtab_len: i64, nsec: i64) -> SymbolSummary {
+inline fn list_symbols(str_offs: const i64[:], binds: const i64[:], shndxs: const i64[:], strtab_len: i64, nsec: i64) -> SymbolSummary {
     if str_offs.len != binds.len || str_offs.len != shndxs.len || strtab_len <= 0 || nsec <= 0 {
         return SymbolSummary { ok: false, rc: 1, .. };
     }
